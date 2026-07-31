@@ -1,0 +1,438 @@
+# PixelCanvas - AI Website Development Prompt
+
+Create a complete, production-ready wallpaper-sharing website named **PixelCanvas**. The website should have a premium, modern design inspired by Pinterest, Wallhaven, and Unsplash, featuring smooth animations, rounded UI elements, glassmorphism, dark/light mode, infinite scrolling, and a fully responsive layout for desktop, tablet, and mobile devices.
+
+The goal is to build a fast, secure, and scalable wallpaper community where users can upload, browse, search, download, and interact with wallpapers.
+
+---
+
+# Tech Stack
+
+Frontend:
+- React
+- TypeScript
+- Tailwind CSS
+- React Router
+- TanStack Query
+- Framer Motion
+- Lucide Icons
+
+Backend:
+- Node.js
+- Express.js
+- PostgreSQL
+- JWT Authentication
+- bcrypt Password Hashing
+- REST API
+- Image Storage System
+- Rate Limiting
+- Input Validation
+
+---
+
+# User Authentication
+
+Implement a secure authentication system.
+
+Requirements:
+
+• Register using Email + Password
+• Login using Email + Password
+• Passwords must be hashed using bcrypt
+• JWT authentication
+• Persistent login after page refresh
+• Secure sessions
+
+Account Rules:
+
+• Allow multiple accounts under the same email address if each account has a different password.
+• Prevent creating duplicate accounts when both email and password already exist.
+• Never store passwords in plain text.
+
+Each user profile contains:
+
+- Username
+- Profile Picture
+- Bio
+- Join Date
+- Total Uploads
+- Total Likes Received
+- Total Downloads
+- Followers (optional)
+- Following (optional)
+
+---
+
+# Homepage
+
+The homepage should display:
+
+• Recent Uploads
+• Trending Wallpapers
+• Most Downloaded
+• Most Viewed
+• Most Liked
+• Latest Uploads
+
+Use a responsive masonry grid layout.
+
+Each wallpaper card displays:
+
+- Thumbnail
+- Title
+- Resolution
+- Uploader
+- Upload Date
+- Like Count
+- Dislike Count
+- Download Count
+- View Count
+
+Hover effects:
+
+- Slight zoom
+- Smooth shadow animation
+- Glassmorphism overlay
+
+---
+
+# Wallpaper Upload System
+
+Authenticated users can upload wallpapers.
+
+Required fields:
+
+- Image
+- Title
+- Description
+- Tags
+- Category
+
+Categories:
+
+- Anime
+- Gaming
+- Nature
+- Cars
+- Technology
+- Movies
+- TV Shows
+- Minimalist
+- Space
+- Cyberpunk
+- Abstract
+- Architecture
+- Animals
+- Sports
+- Photography
+- Others
+
+Automatically:
+
+- Compress uploaded images
+- Generate optimized thumbnails
+- Save original resolution
+- Generate unique Wallpaper ID
+- Store upload date and time
+- Record uploader information
+
+Display upload progress with drag-and-drop support.
+
+---
+
+# Wallpaper Details Page
+
+Each wallpaper has its own dedicated page displaying:
+
+- Full-resolution preview
+- Image zoom viewer
+- Resolution
+- File Size
+- Upload Date
+- Upload Time
+- Uploader Profile
+- Download Button
+- Share Button
+- Favorite Button
+- Like Button
+- Dislike Button
+- View Counter
+- Download Counter
+- Comment Section
+- Related Wallpapers
+
+Reaction System:
+
+- One Like per user
+- One Dislike per user
+- Remove reaction anytime
+- Prevent duplicate reactions
+
+---
+
+# Search System
+
+Create a fast search engine.
+
+Search by:
+
+- Wallpaper Title
+- Tags
+- Username
+- Category
+- Partial Keywords
+
+Features:
+
+- Instant Search
+- Autocomplete Suggestions
+- Live Results
+- Typo Tolerance
+
+---
+
+# Download System
+
+The Download button should:
+
+- Download original image quality
+- Increase download count
+- Show download success animation
+
+---
+
+# Share System
+
+Allow users to share wallpapers.
+
+Options:
+
+- Copy Link
+- Facebook
+- X (Twitter)
+- WhatsApp
+- Discord
+- Reddit
+- Telegram
+
+Generate permanent shareable URLs.
+
+---
+
+# User Profiles
+
+Each user profile displays:
+
+- Avatar
+- Username
+- Bio
+- Join Date
+- Uploaded Wallpapers
+- Total Likes
+- Total Downloads
+- Followers
+- Following
+
+Display uploaded wallpapers in a responsive gallery.
+
+---
+
+# Categories
+
+Each category page shows:
+
+- Category Banner
+- Wallpaper Count
+- Trending Wallpapers
+- Latest Wallpapers
+- Most Popular Wallpapers
+
+---
+
+# Sorting
+
+Allow sorting by:
+
+- Newest
+- Oldest
+- Most Downloaded
+- Most Viewed
+- Most Liked
+- Highest Rated
+- Trending
+
+---
+
+# Filters
+
+Allow filtering by:
+
+- Resolution
+- Orientation
+- Dominant Color
+- Category
+- Upload Date
+- Popularity
+
+---
+
+# Notifications
+
+Notify users when:
+
+- Someone likes their wallpaper
+- Someone comments
+- Someone follows them
+- Admin publishes announcements
+
+Include a notification bell with unread badge.
+
+---
+
+# Moderation & Safety
+
+Implement a secure moderation system.
+
+Users should be permanently banned if they intentionally upload:
+
+- Pornographic or explicit sexual content
+- Child sexual abuse material
+- Graphic gore or extreme violence
+- Hate speech or extremist content
+- Malware or malicious files
+- Repeated spam uploads
+
+For copyright issues, provide a report-and-review process where moderators evaluate reports before taking action.
+
+Features:
+
+- Report Wallpaper
+- Report User
+- Warning System
+- Content Review Queue
+- Automatic Image Moderation before publishing
+- Moderator Dashboard
+- Permanent Ban System
+
+---
+
+# Admin Dashboard
+
+Administrator capabilities:
+
+- Delete Wallpapers
+- Ban Users
+- Review Reports
+- View Analytics
+- Search Users
+- Feature Wallpapers
+- Remove Inappropriate Content
+- Manage Categories
+
+Dashboard statistics:
+
+- Total Users
+- Total Wallpapers
+- Daily Uploads
+- Downloads
+- Views
+- Active Users
+
+---
+
+# Database Schema
+
+Use PostgreSQL.
+
+Create tables for:
+
+- Users
+- Wallpapers
+- Likes
+- Dislikes
+- Downloads
+- Views
+- Comments
+- Categories
+- Reports
+- Notifications
+- Sessions
+- Favorites
+
+Include proper indexing and foreign key relationships.
+
+---
+
+# User Interface
+
+Design inspiration:
+
+- Pinterest
+- Wallhaven
+- Unsplash
+- Steam Community
+- Material Design 3
+
+Color Theme:
+
+Primary:
+Purple (#7C3AED)
+
+Secondary:
+Blue (#2563EB)
+
+Accent:
+Cyan (#06B6D4)
+
+UI Features:
+
+- Glassmorphism
+- Rounded Cards
+- Blurred Navigation Bar
+- Smooth Page Transitions
+- Hover Animations
+- Skeleton Loaders
+- Lazy Loading
+- Infinite Scroll
+- Floating Action Buttons
+
+---
+
+# Extra Features
+
+Implement:
+
+- Dark Mode
+- Light Mode
+- Bookmark Wallpapers
+- Favorite Collections
+- SEO Optimization
+- Sitemap Generation
+- Progressive Web App (PWA)
+- Image Caching
+- Keyboard Shortcuts
+- Masonry Grid Layout
+- Drag & Drop Uploads
+- Image Zoom Viewer
+- Responsive Design
+- Fast Loading Performance
+
+---
+
+# Performance Requirements
+
+- Optimized image loading
+- Lazy loading for images
+- Thumbnail generation
+- Responsive image delivery
+- CDN-ready architecture
+- Mobile-first design
+- Accessibility support (WCAG)
+- Secure API endpoints
+- Clean, maintainable, and modular code
+
+---
+
+# Final Goal
+
+Develop PixelCanvas as a complete, scalable, secure, and production-ready wallpaper-sharing platform with a premium user experience. The project should include both frontend and backend, follow modern web development best practices, and be structured for future expansion with features such as AI-powered wallpaper recommendations, collections, user achievements, and premium memberships.

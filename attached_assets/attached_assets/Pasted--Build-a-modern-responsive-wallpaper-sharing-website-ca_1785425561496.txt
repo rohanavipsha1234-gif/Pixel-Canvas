@@ -1,0 +1,461 @@
+**Build a modern, responsive wallpaper-sharing website called "PixelCanvas"**
+
+The website should have a clean, premium UI with smooth animations, dark/light mode, rounded cards, and a professional appearance similar to Pinterest, Unsplash, and Wallhaven.
+
+### Main Features
+
+#### User Accounts
+
+* Users can register using an email address and password.
+* Login system with email + password.
+* Allow multiple accounts to use the same email address if the password is different.
+* Prevent creating duplicate accounts where both email and password are identical.
+* Store passwords securely using password hashing (never plaintext).
+* Users remain logged in after refreshing.
+* Each account has:
+
+  * Username
+  * Profile Picture
+  * Join Date
+  * Number of uploads
+  * Total Likes received
+
+---
+
+### Homepage
+
+Display:
+
+* Recently Uploaded Wallpapers
+* Trending Wallpapers
+* Most Downloaded
+* Most Liked
+* Latest Uploads
+
+Each wallpaper card should show:
+
+* Wallpaper preview
+* Title
+* Resolution
+* Uploader name
+* Upload date
+* Like count
+* Dislike count
+* Download count
+* View count
+
+Hover animation enlarges the wallpaper slightly.
+
+---
+
+### Wallpaper Upload
+
+Users can upload wallpapers.
+
+Required fields:
+
+* Image
+* Title
+* Description
+* Tags
+* Category
+
+Categories include:
+
+* Anime
+* Gaming
+* Nature
+* Cars
+* Technology
+* Movies
+* TV Shows
+* Minimalist
+* Space
+* Cyberpunk
+* Abstract
+* Architecture
+* Animals
+* Sports
+* Photography
+* Others
+
+The system should automatically:
+
+* Compress images
+* Generate thumbnails
+* Store upload date
+* Store upload time
+* Store uploader
+* Generate unique wallpaper ID
+
+---
+
+### Wallpaper Page
+
+Each wallpaper page displays:
+
+Large preview
+
+Resolution
+
+File Size
+
+Upload Date
+
+Uploader Profile
+
+Download Button
+
+Share Button
+
+Like Button
+
+Dislike Button
+
+Favorite Button
+
+View Counter
+
+Download Counter
+
+Comments section
+
+Related Wallpapers
+
+Users can:
+
+* Like once
+* Dislike once
+* Remove reaction
+
+---
+
+### Search System
+
+Search bar supports:
+
+Title
+
+Tags
+
+Uploader Name
+
+Category
+
+Partial keywords
+
+Autocomplete suggestions
+
+Instant search results
+
+---
+
+### Download System
+
+Download button should:
+
+Increase download count
+
+Download original quality
+
+Display success animation
+
+---
+
+### Share System
+
+Provide:
+
+Copy Link
+
+Share to:
+
+Facebook
+
+X (Twitter)
+
+WhatsApp
+
+Discord
+
+Reddit
+
+Telegram
+
+Generate shareable URL.
+
+---
+
+### User Profiles
+
+Each profile displays:
+
+Avatar
+
+Username
+
+Join Date
+
+Bio
+
+Uploaded Wallpapers
+
+Total Downloads
+
+Total Likes
+
+Followers (optional)
+
+Following (optional)
+
+---
+
+### Moderation System
+
+Implement a strong moderation system.
+
+Users are permanently banned for uploading:
+
+* Pornographic or explicit sexual content
+* Child sexual abuse material
+* Gore or extreme violence
+* Hate speech or extremist content
+* Malware or harmful files
+* Copyright-infringing content after moderator review
+* Spam uploads
+
+Provide:
+
+* Report Wallpaper button
+* Report User button
+* Admin moderation dashboard
+* Ban system
+* Warning system
+* Content review queue
+
+Use automated image moderation where possible before publishing.
+
+---
+
+### Admin Panel
+
+Administrator can:
+
+Delete wallpapers
+
+Ban users
+
+View reports
+
+View statistics
+
+Search users
+
+Feature wallpapers
+
+Remove inappropriate content
+
+Manage categories
+
+---
+
+### Categories Page
+
+Each category displays:
+
+Wallpaper count
+
+Trending wallpapers
+
+Newest wallpapers
+
+Popular uploads
+
+---
+
+### Sorting Options
+
+Newest
+
+Oldest
+
+Most Downloaded
+
+Most Viewed
+
+Most Liked
+
+Highest Rated
+
+Trending
+
+---
+
+### Filtering
+
+Resolution
+
+Orientation
+
+Color
+
+Category
+
+Upload Date
+
+Popularity
+
+---
+
+### Notifications
+
+Users receive notifications when:
+
+Someone likes their wallpaper
+
+Someone comments
+
+Someone follows them
+
+Admin sends announcement
+
+---
+
+### Responsive Design
+
+Support:
+
+Desktop
+
+Tablet
+
+Mobile
+
+Use modern animations with smooth transitions.
+
+---
+
+### Database
+
+Use PostgreSQL.
+
+Tables:
+
+Users
+
+Wallpapers
+
+Likes
+
+Dislikes
+
+Downloads
+
+Comments
+
+Categories
+
+Reports
+
+Notifications
+
+Sessions
+
+---
+
+### Backend
+
+Use:
+
+Node.js
+
+Express
+
+PostgreSQL
+
+JWT Authentication
+
+bcrypt password hashing
+
+REST API
+
+Image upload storage
+
+Rate limiting
+
+Input validation
+
+---
+
+### Frontend
+
+Use:
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+Framer Motion
+
+React Router
+
+TanStack Query
+
+Lucide Icons
+
+---
+
+### UI Style
+
+Design inspired by:
+
+* Wallhaven
+* Pinterest
+* Unsplash
+* Steam Community
+* Material Design 3
+
+Color palette:
+
+Primary: Purple
+
+Secondary: Blue
+
+Accent: Cyan
+
+Rounded corners
+
+Glassmorphism
+
+Blurred navigation bar
+
+Animated buttons
+
+Lazy loading
+
+Infinite scrolling
+
+Skeleton loaders
+
+---
+
+### Additional Features
+
+* Dark Mode
+* Light Mode
+* Bookmark wallpapers
+* Favorite collections
+* Infinite scrolling
+* Image lazy loading
+* SEO optimization
+* Sitemap generation
+* Progressive Web App (PWA)
+* Fast loading
+* Image caching
+* Responsive masonry grid
+* Keyboard shortcuts
+* Upload progress bar
+* Drag-and-drop uploads
+* Image zoom viewer

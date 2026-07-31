@@ -1,0 +1,968 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: PixelCanvas wallpaper sharing platform API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: wallpapers
+    description: Wallpaper operations
+  - name: users
+    description: User operations
+  - name: comments
+    description: Comment operations
+  - name: categories
+    description: Category operations
+  - name: search
+    description: Search operations
+  - name: admin
+    description: Admin operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # Auth
+  /auth/register:
+    post:
+      operationId: registerUser
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRegisterInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+
+  /auth/login:
+    post:
+      operationId: loginUser
+      tags: [auth]
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserLoginInput"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+
+  /auth/logout:
+    post:
+      operationId: logoutUser
+      tags: [auth]
+      summary: Logout current user
+      responses:
+        "200":
+          description: OK
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+
+  # Wallpapers
+  /wallpapers:
+    get:
+      operationId: listWallpapers
+      tags: [wallpapers]
+      summary: List wallpapers with filters and sorting
+      parameters:
+        - in: query
+          name: page
+          schema: { type: number }
+        - in: query
+          name: limit
+          schema: { type: number }
+        - in: query
+          name: sort
+          schema: { type: string, enum: [newest, oldest, most_downloaded, most_viewed, most_liked, trending] }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: orientation
+          schema: { type: string, enum: [landscape, portrait, square] }
+        - in: query
+          name: resolution
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WallpaperListResponse"
+
+    post:
+      operationId: createWallpaper
+      tags: [wallpapers]
+      summary: Upload a new wallpaper
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WallpaperInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wallpaper"
+
+  /wallpapers/trending:
+    get:
+      operationId: getTrendingWallpapers
+      tags: [wallpapers]
+      summary: Get trending wallpapers
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Wallpaper"
+
+  /wallpapers/featured:
+    get:
+      operationId: getFeaturedWallpapers
+      tags: [wallpapers]
+      summary: Get featured/curated wallpapers
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Wallpaper"
+
+  /wallpapers/{id}:
+    get:
+      operationId: getWallpaper
+      tags: [wallpapers]
+      summary: Get wallpaper by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WallpaperDetail"
+        "404":
+          description: Not found
+
+    delete:
+      operationId: deleteWallpaper
+      tags: [wallpapers]
+      summary: Delete a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "204":
+          description: Deleted
+
+  /wallpapers/{id}/like:
+    post:
+      operationId: likeWallpaper
+      tags: [wallpapers]
+      summary: Like a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReactionResult"
+
+  /wallpapers/{id}/dislike:
+    post:
+      operationId: dislikeWallpaper
+      tags: [wallpapers]
+      summary: Dislike a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReactionResult"
+
+  /wallpapers/{id}/reaction:
+    delete:
+      operationId: removeReaction
+      tags: [wallpapers]
+      summary: Remove like or dislike reaction
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReactionResult"
+
+  /wallpapers/{id}/download:
+    post:
+      operationId: downloadWallpaper
+      tags: [wallpapers]
+      summary: Record a download and get download URL
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DownloadResponse"
+
+  /wallpapers/{id}/favorite:
+    post:
+      operationId: favoriteWallpaper
+      tags: [wallpapers]
+      summary: Add wallpaper to favorites
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+
+    delete:
+      operationId: unfavoriteWallpaper
+      tags: [wallpapers]
+      summary: Remove wallpaper from favorites
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+
+  /wallpapers/{id}/report:
+    post:
+      operationId: reportWallpaper
+      tags: [wallpapers]
+      summary: Report a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportInput"
+      responses:
+        "200":
+          description: OK
+
+  /wallpapers/{id}/related:
+    get:
+      operationId: getRelatedWallpapers
+      tags: [wallpapers]
+      summary: Get related wallpapers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+        - in: query
+          name: limit
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Wallpaper"
+
+  # Comments
+  /wallpapers/{id}/comments:
+    get:
+      operationId: listComments
+      tags: [comments]
+      summary: List comments for a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+        - in: query
+          name: page
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommentListResponse"
+
+    post:
+      operationId: createComment
+      tags: [comments]
+      summary: Post a comment on a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+
+  /comments/{commentId}:
+    delete:
+      operationId: deleteComment
+      tags: [comments]
+      summary: Delete a comment
+      parameters:
+        - in: path
+          name: commentId
+          required: true
+          schema: { type: number }
+      responses:
+        "204":
+          description: Deleted
+
+  # Users
+  /users/{username}:
+    get:
+      operationId: getUserProfile
+      tags: [users]
+      summary: Get user profile by username
+      parameters:
+        - in: path
+          name: username
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "404":
+          description: Not found
+
+  /users/{username}/wallpapers:
+    get:
+      operationId: getUserWallpapers
+      tags: [users]
+      summary: Get wallpapers uploaded by a user
+      parameters:
+        - in: path
+          name: username
+          required: true
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: number }
+        - in: query
+          name: limit
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WallpaperListResponse"
+
+  /users/me/profile:
+    patch:
+      operationId: updateProfile
+      tags: [users]
+      summary: Update current user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/me/favorites:
+    get:
+      operationId: getUserFavorites
+      tags: [users]
+      summary: Get current user's favorited wallpapers
+      parameters:
+        - in: query
+          name: page
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WallpaperListResponse"
+
+  # Categories
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List all categories with counts
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /categories/{slug}:
+    get:
+      operationId: getCategory
+      tags: [categories]
+      summary: Get category details with wallpapers
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: number }
+        - in: query
+          name: sort
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryDetail"
+
+  # Search
+  /search:
+    get:
+      operationId: searchWallpapers
+      tags: [search]
+      summary: Search wallpapers
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: number }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WallpaperListResponse"
+
+  /search/suggestions:
+    get:
+      operationId: getSearchSuggestions
+      tags: [search]
+      summary: Get autocomplete suggestions
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
+  # Admin
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get admin dashboard statistics
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
+  /admin/reports:
+    get:
+      operationId: listReports
+      tags: [admin]
+      summary: List pending content reports
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [pending, reviewed, resolved] }
+        - in: query
+          name: page
+          schema: { type: number }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportListResponse"
+
+  /admin/users:
+    get:
+      operationId: listAdminUsers
+      tags: [admin]
+      summary: List all users (admin)
+      parameters:
+        - in: query
+          name: page
+          schema: { type: number }
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUserListResponse"
+
+  /admin/users/{userId}/ban:
+    post:
+      operationId: banUser
+      tags: [admin]
+      summary: Ban a user
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema: { type: number }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BanInput"
+      responses:
+        "200":
+          description: OK
+
+  /admin/wallpapers/{id}/feature:
+    post:
+      operationId: featureWallpaper
+      tags: [admin]
+      summary: Feature or unfeature a wallpaper
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: number }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeatureInput"
+      responses:
+        "200":
+          description: OK
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    User:
+      type: object
+      required: [id, username, email, createdAt, role]
+      properties:
+        id: { type: number }
+        username: { type: string }
+        email: { type: string }
+        avatarUrl: { type: ["string", "null"] }
+        bio: { type: ["string", "null"] }
+        createdAt: { type: string }
+        role: { type: string, enum: [user, admin, moderator] }
+        uploadCount: { type: number }
+        totalLikes: { type: number }
+        totalDownloads: { type: number }
+        isBanned: { type: boolean }
+
+    UserProfile:
+      type: object
+      required: [id, username, createdAt]
+      properties:
+        id: { type: number }
+        username: { type: string }
+        avatarUrl: { type: ["string", "null"] }
+        bio: { type: ["string", "null"] }
+        createdAt: { type: string }
+        uploadCount: { type: number }
+        totalLikes: { type: number }
+        totalDownloads: { type: number }
+
+    AuthResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token: { type: string }
+        user:
+          $ref: "#/components/schemas/User"
+
+    UserRegisterInput:
+      type: object
+      required: [username, email, password]
+      properties:
+        username: { type: string, minLength: 3 }
+        email: { type: string,  }
+        password: { type: string, minLength: 8 }
+
+    UserLoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string }
+        password: { type: string }
+
+    ProfileUpdate:
+      type: object
+      properties:
+        username: { type: string }
+        bio: { type: string }
+        avatarUrl: { type: string }
+
+    Wallpaper:
+      type: object
+      required: [id, title, imageUrl, thumbnailUrl, category, uploaderId, uploaderName, createdAt, likeCount, dislikeCount, viewCount, downloadCount, width, height]
+      properties:
+        id: { type: number }
+        title: { type: string }
+        description: { type: ["string", "null"] }
+        imageUrl: { type: string }
+        thumbnailUrl: { type: string }
+        category: { type: string }
+        tags: { type: array, items: { type: string } }
+        uploaderId: { type: number }
+        uploaderName: { type: string }
+        uploaderAvatarUrl: { type: ["string", "null"] }
+        createdAt: { type: string }
+        likeCount: { type: number }
+        dislikeCount: { type: number }
+        viewCount: { type: number }
+        downloadCount: { type: number }
+        width: { type: number }
+        height: { type: number }
+        fileSize: { type: ["number", "null"] }
+        isFeatured: { type: boolean }
+        userReaction: { type: ["string", "null"] }
+        isFavorited: { type: boolean }
+
+    WallpaperDetail:
+      allOf:
+        - $ref: "#/components/schemas/Wallpaper"
+      type: object
+      properties:
+        uploader:
+          $ref: "#/components/schemas/UserProfile"
+
+    WallpaperInput:
+      type: object
+      required: [title, imageUrl, thumbnailUrl, category, width, height]
+      properties:
+        title: { type: string, minLength: 1 }
+        description: { type: string }
+        imageUrl: { type: string }
+        thumbnailUrl: { type: string }
+        category: { type: string }
+        tags: { type: array, items: { type: string } }
+        width: { type: number }
+        height: { type: number }
+        fileSize: { type: number }
+
+    WallpaperListResponse:
+      type: object
+      required: [wallpapers, total, page, limit]
+      properties:
+        wallpapers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Wallpaper"
+        total: { type: number }
+        page: { type: number }
+        limit: { type: number }
+
+    ReactionResult:
+      type: object
+      required: [likeCount, dislikeCount, userReaction]
+      properties:
+        likeCount: { type: number }
+        dislikeCount: { type: number }
+        userReaction: { type: ["string", "null"] }
+
+    DownloadResponse:
+      type: object
+      required: [downloadUrl, downloadCount]
+      properties:
+        downloadUrl: { type: string }
+        downloadCount: { type: number }
+
+    Comment:
+      type: object
+      required: [id, wallpaperId, userId, username, content, createdAt]
+      properties:
+        id: { type: number }
+        wallpaperId: { type: number }
+        userId: { type: number }
+        username: { type: string }
+        userAvatarUrl: { type: ["string", "null"] }
+        content: { type: string }
+        createdAt: { type: string }
+
+    CommentInput:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, minLength: 1 }
+
+    CommentListResponse:
+      type: object
+      required: [comments, total, page]
+      properties:
+        comments:
+          type: array
+          items:
+            $ref: "#/components/schemas/Comment"
+        total: { type: number }
+        page: { type: number }
+
+    Category:
+      type: object
+      required: [id, name, slug, wallpaperCount]
+      properties:
+        id: { type: number }
+        name: { type: string }
+        slug: { type: string }
+        wallpaperCount: { type: number }
+        thumbnailUrl: { type: ["string", "null"] }
+
+    CategoryDetail:
+      type: object
+      required: [category, wallpapers, total, page]
+      properties:
+        category:
+          $ref: "#/components/schemas/Category"
+        wallpapers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Wallpaper"
+        total: { type: number }
+        page: { type: number }
+
+    ReportInput:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, enum: [explicit, gore, hate_speech, malware, spam, copyright, other] }
+        description: { type: string }
+
+    Report:
+      type: object
+      required: [id, wallpaperId, reporterId, reason, status, createdAt]
+      properties:
+        id: { type: number }
+        wallpaperId: { type: number }
+        wallpaperTitle: { type: string }
+        reporterId: { type: number }
+        reporterUsername: { type: string }
+        reason: { type: string }
+        description: { type: ["string", "null"] }
+        status: { type: string, enum: [pending, reviewed, resolved] }
+        createdAt: { type: string }
+
+    ReportListResponse:
+      type: object
+      required: [reports, total, page]
+      properties:
+        reports:
+          type: array
+          items:
+            $ref: "#/components/schemas/Report"
+        total: { type: number }
+        page: { type: number }
+
+    AdminStats:
+      type: object
+      required: [totalUsers, totalWallpapers, totalDownloads, totalViews, dailyUploads, activeUsers, pendingReports]
+      properties:
+        totalUsers: { type: number }
+        totalWallpapers: { type: number }
+        totalDownloads: { type: number }
+        totalViews: { type: number }
+        dailyUploads: { type: number }
+        activeUsers: { type: number }
+        pendingReports: { type: number }
+
+    AdminUser:
+      type: object
+      required: [id, username, email, role, createdAt, uploadCount, isBanned]
+      properties:
+        id: { type: number }
+        username: { type: string }
+        email: { type: string }
+        role: { type: string }
+        createdAt: { type: string }
+        uploadCount: { type: number }
+        isBanned: { type: boolean }
+        banReason: { type: ["string", "null"] }
+
+    AdminUserListResponse:
+      type: object
+      required: [users, total, page]
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminUser"
+        total: { type: number }
+        page: { type: number }
+
+    BanInput:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string }
+
+    FeatureInput:
+      type: object
+      required: [featured]
+      properties:
+        featured: { type: boolean }

@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "PixelCanvas"
+version = "1.0.0"
+id = "artifacts/pixelcanvas"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24018
+
+[services.development]
+run = "pnpm --filter @workspace/pixelcanvas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pixelcanvas", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/pixelcanvas/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24018"
+BASE_PATH = "/"
